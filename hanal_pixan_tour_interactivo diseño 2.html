@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanal Pixán · Tour Cultural · Campeche</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --papel: #f2e8d5;
+  --papel-oscuro: #e8d9be;
+  --tinta: #1c1007;
+  --cafe: #5c3317;
+  --naranja: #c4601a;
+  --naranja-claro: #e8892e;
+  --dorado: #b8860b;
+  --verde: #3a5a2a;
+  --rojo: #8b1a1a;
+  --gris-tinta: #2d2418;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Crimson Text', serif;
+  background: var(--papel-oscuro);
+  color: var(--tinta);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── TEXTURA PAPEL ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* manchas de café */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120px 80px at 8% 15%, rgba(140,80,20,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 90px 110px at 93% 22%, rgba(120,70,15,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 200px 60px at 50% 98%, rgba(100,60,10,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 70px 70px at 3% 80%, rgba(130,75,18,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 1rem; }
+
+/* ── HEADER ── */
+.portada {
+  text-align: center;
+  padding: 3.5rem 2rem 2rem;
+  position: relative;
+  border-bottom: 2px solid var(--cafe);
+}
+
+/* líneas decorativas tipo papel rayado */
+.portada::before {
+  content: '';
+  position: absolute;
+  left: 5%; right: 5%;
+  bottom: -1px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--cafe) 0 6px, transparent 6px 10px);
+  opacity: 0.4;
+}
+
+.sello {
+  display: inline-block;
+  font-family: 'Caveat', cursive;
+  font-size: 11px;
+  color: var(--cafe);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: 1.5px solid var(--cafe);
+  padding: 5px 16px;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  opacity: 0.75;
+  transform: rotate(-1deg);
+}
+
+.titulo-principal {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--tinta);
+  line-height: 0.9;
+  margin-bottom: 0.3rem;
+  transform: rotate(-0.5deg);
+  letter-spacing: -1px;
+}
+
+.titulo-sub {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--naranja);
+  margin-bottom: 1rem;
+  transform: rotate(0.8deg);
+}
+
+.intro-texto {
+  font-family: 'Crimson Text', serif;
+  font-size: 16px;
+  color: var(--cafe);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* ── ICONOS DIBUJADOS ── */
+.iconos-fila {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 1.4rem 1rem 1rem;
+  border-bottom: 1px dashed rgba(92,51,23,0.35);
+  background: rgba(242,232,213,0.6);
+}
+
+.icono-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.icono-bloque span {
+  font-family: 'Caveat', cursive;
+  font-size: 12px;
+  color: var(--cafe);
+  opacity: 0.8;
+}
+
+/* ── NAV PESTAÑAS ── */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  background: var(--papel-oscuro);
+  border-bottom: 2px solid var(--cafe);
+  padding: 0 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 14px;
+  color: var(--cafe);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  opacity: 0.65;
+  letter-spacing: 0.3px;
+}
+.tab-btn:hover { opacity: 1; color: var(--naranja); }
+.tab-btn.active {
+  opacity: 1;
+  color: var(--naranja);
+  border-bottom-color: var(--naranja);
+  font-weight: 700;
+}
+
+/* ── CONTENIDO PARADAS ── */
+.contenido { padding: 2.5rem 0.5rem 2rem; }
+
+.parada { display: none; }
+.parada.visible { display: block; }
+
+/* animaciones de entrada */
+@keyframes entrada-der {
+  from { opacity: 0; transform: translateX(30px) rotate(0.5deg); }
+  to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+@keyframes entrada-izq {
+  from { opacity: 0; transform: translateX(-30px) rotate(-0.5deg); }
+  to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+@keyframes entrada-arr {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-der { animation: entrada-der 0.45s cubic-bezier(.22,1,.36,1) both; }
+.anim-izq { animation: entrada-izq 0.45s cubic-bezier(.22,1,.36,1) both; }
+.anim-arr { animation: entrada-arr 0.4s ease both; }
+
+/* ── ENCABEZADO DE PARADA ── */
+.parada-cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  position: relative;
+}
+
+.num-circulo {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border: 2px solid var(--cafe);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IM Fell English', serif;
+  font-size: 1.4rem;
+  color: var(--cafe);
+  background: var(--papel);
+  transform: rotate(-3deg);
+}
+
+.parada-titulo-wrap { flex: 1; }
+
+.etiqueta-parada {
+  font-family: 'Caveat', cursive;
+  font-size: 12px;
+  color: var(--naranja);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.parada-titulo-wrap h2 {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: var(--tinta);
+  line-height: 1.1;
+}
+
+/* ── BLOQUES DE TEXTO GUÍA ── */
+.guia {
+  background: rgba(255,255,255,0.35);
+  border-left: 3px solid var(--cafe);
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.3rem;
+  border-radius: 0 4px 4px 0;
+  position: relative;
+}
+
+.guia::before {
+  content: '🎤';
+  position: absolute;
+  top: -10px; left: -12px;
+  font-size: 16px;
+  background: var(--papel-oscuro);
+  padding: 2px;
+  border-radius: 50%;
+}
+
+.guia p {
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 0.8rem;
+  color: var(--gris-tinta);
+}
+.guia p:last-child { margin-bottom: 0; }
+.guia strong { color: var(--naranja); font-weight: 600; }
+.guia em { color: var(--cafe); }
+
+/* ── CAJAS ── */
+.caja {
+  border: 1.5px solid;
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+/* ligera inclinación aleatoria via nth-child */
+.caja:nth-child(odd)  { transform: rotate(-0.3deg); }
+.caja:nth-child(even) { transform: rotate(0.25deg); }
+
+.caja-pregunta  { border-color: var(--naranja); background: rgba(196,96,26,0.06); }
+.caja-dinamica  { border-color: var(--verde);   background: rgba(58,90,42,0.06); }
+.caja-sensorial { border-color: var(--rojo);     background: rgba(139,26,26,0.06); }
+.caja-dato      { border-color: var(--dorado);   background: rgba(184,134,11,0.06); }
+
+.caja-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.caja-pregunta .caja-tag  { color: var(--naranja); }
+.caja-dinamica .caja-tag  { color: var(--verde); }
+.caja-sensorial .caja-tag { color: var(--rojo); }
+.caja-dato .caja-tag      { color: var(--dorado); }
+
+.caja p { font-size: 15px; line-height: 1.75; color: var(--gris-tinta); }
+.caja strong { font-weight: 600; }
+.caja em { font-style: italic; }
+.caja-pregunta strong { color: var(--naranja); }
+.caja-dinamica strong { color: var(--verde); }
+.caja-sensorial strong { color: var(--rojo); }
+.caja-dato strong { color: var(--dorado); }
+
+.nota-gris {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--cafe);
+  opacity: 0.65;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(92,51,23,0.3);
+  font-style: italic;
+}
+
+/* ── GRIDS ── */
+.tres-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: 12px;
+  margin-bottom: 1.3rem;
+}
+
+.tarjeta-etapa {
+  background: rgba(255,255,255,0.4);
+  border: 1.5px solid var(--cafe);
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+}
+.tarjeta-etapa:nth-child(1) { transform: rotate(-1.2deg); }
+.tarjeta-etapa:nth-child(2) { transform: rotate(0.6deg); margin-top: 6px; }
+.tarjeta-etapa:nth-child(3) { transform: rotate(-0.5deg); }
+
+.fecha-maya {
+  font-family: 'Caveat', cursive;
+  font-size: 11px;
+  color: var(--naranja);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.nombre-maya {
+  font-family: 'IM Fell English', serif;
+  font-size: 15px;
+  color: var(--tinta);
+  margin-bottom: 5px;
+  font-style: italic;
+}
+.desc-etapa { font-size: 13px; color: var(--cafe); line-height: 1.5; }
+
+/* ── SÍMBOLOS ALTAR ── */
+.simbolos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+  gap: 10px;
+  margin-bottom: 1.3rem;
+}
+.sim-item {
+  background: rgba(255,255,255,0.3);
+  border: 1px dashed var(--cafe);
+  border-radius: 3px;
+  padding: 9px;
+  text-align: center;
+}
+.sim-item:nth-child(odd) { transform: rotate(-0.5deg); }
+.sim-item:nth-child(even) { transform: rotate(0.4deg); }
+.sim-nombre { font-family: 'Caveat', cursive; font-size: 14px; color: var(--tinta); font-weight: 700; margin-bottom: 3px; }
+.sim-sig { font-size: 12px; color: var(--cafe); line-height: 1.4; }
+
+/* ── TABLA ITINERARIO ── */
+.tabla-ruta { width: 100%; border-collapse: collapse; margin-bottom: 1.3rem; font-size: 14px; }
+.tabla-ruta th { font-family: 'Caveat', cursive; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--cafe); color: var(--cafe); }
+.tabla-ruta td { padding: 9px 10px; border-bottom: 1px dashed rgba(92,51,23,0.3); color: var(--gris-tinta); vertical-align: top; line-height: 1.5; }
+.tabla-ruta tr:hover td { background: rgba(255,255,255,0.3); }
+.badge-dia { font-family: 'Caveat', cursive; font-size: 12px; background: var(--naranja); color: white; padding: 2px 8px; border-radius: 2px; white-space: nowrap; transform: rotate(-1deg); display: inline-block; }
+
+/* ── PILARES ── */
+.pilares { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; margin-bottom: 1.3rem; }
+.pilar {
+  background: rgba(255,255,255,0.3);
+  border: 1.5px solid var(--cafe);
+  border-radius: 4px;
+  padding: 1rem;
+}
+.pilar:nth-child(1) { transform: rotate(-0.8deg); border-color: var(--naranja); }
+.pilar:nth-child(2) { transform: rotate(0.5deg); border-color: var(--verde); }
+.pilar:nth-child(3) { transform: rotate(-0.3deg); border-color: var(--dorado); }
+.pilar:nth-child(4) { transform: rotate(0.7deg); border-color: var(--rojo); }
+.pilar-num { font-family: 'IM Fell English', serif; font-size: 2.5rem; color: rgba(92,51,23,0.18); line-height: 1; margin-bottom: 4px; }
+.pilar-titulo { font-family: 'Caveat', cursive; font-size: 16px; font-weight: 700; color: var(--cafe); margin-bottom: 4px; }
+.pilar-desc { font-size: 13px; color: var(--gris-tinta); line-height: 1.5; }
+
+/* ── CITA GRANDE ── */
+.cita-grande {
+  border: 2px solid var(--cafe);
+  border-radius: 4px;
+  padding: 1.8rem;
+  margin-bottom: 1.3rem;
+  text-align: center;
+  background: rgba(255,255,255,0.25);
+  transform: rotate(-0.3deg);
+  position: relative;
+}
+.cita-grande::before {
+  content: '"';
+  font-family: 'IM Fell English', serif;
+  font-size: 5rem;
+  color: rgba(92,51,23,0.15);
+  position: absolute;
+  top: -10px; left: 16px;
+  line-height: 1;
+}
+.cita-texto {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--tinta);
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+.cita-fuente {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--cafe);
+  letter-spacing: 1px;
+}
+
+/* ── CIERRE ── */
+.cierre { text-align: center; padding: 2rem 0 3rem; }
+.cierre-titulo {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(2rem,5vw,3rem);
+  color: var(--cafe);
+  margin-bottom: 0.5rem;
+  transform: rotate(-0.5deg);
+  display: inline-block;
+}
+.cierre-maya {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--naranja);
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+.cierre-frase {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--cafe);
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+.separador { border: none; border-top: 1px dashed rgba(92,51,23,0.4); margin: 1.5rem 0; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.etiq {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  border: 1.5px solid var(--cafe);
+  color: var(--cafe);
+  padding: 3px 12px;
+  border-radius: 2px;
+  opacity: 0.65;
+}
+.firma {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--cafe);
+  opacity: 0.5;
+  margin-top: 1.5rem;
+}
+
+/* ── NAV INFERIOR ── */
+.nav-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  background: rgba(232,217,190,0.95);
+  border-top: 2px solid var(--cafe);
+  gap: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.btn-nav {
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  font-weight: 700;
+  background: none;
+  border: 1.5px solid var(--cafe);
+  color: var(--cafe);
+  padding: 8px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-nav:hover:not(:disabled) {
+  background: var(--cafe);
+  color: var(--papel);
+}
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-nav.sig {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: white;
+}
+.btn-nav.sig:hover:not(:disabled) { background: var(--cafe); border-color: var(--cafe); }
+
+.prog-centro { flex: 1; text-align: center; }
+.prog-etiqueta {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--cafe);
+  opacity: 0.7;
+}
+.prog-barra-wrap {
+  width: 120px;
+  height: 4px;
+  background: rgba(92,51,23,0.2);
+  border-radius: 2px;
+  margin: 4px auto 0;
+  overflow: hidden;
+}
+.prog-barra-fill {
+  height: 100%;
+  background: var(--naranja);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── VELA ANIMADA canvas ── */
+canvas { display: block; }
+
+/* ── LLAMA CSS ── */
+.llama-css {
+  display: inline-block;
+  animation: oscilar 1.4s ease-in-out infinite;
+  font-size: 1.6rem;
+}
+@keyframes oscilar {
+  0%,100% { transform: scaleY(1) translateY(0) rotate(-2deg); }
+  50%      { transform: scaleY(1.12) translateY(-3px) rotate(2deg); }
+}
+
+/* ── SELLO ESQUINA ── */
+.sello-esquina {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 70px; height: 70px;
+  border: 2px solid var(--naranja);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(12deg);
+  opacity: 0.55;
+}
+.sello-esquina span {
+  font-family: 'Caveat', cursive;
+  font-size: 9px;
+  color: var(--naranja);
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+@media(max-width:600px){
+  .tabla-ruta { font-size: 12px; }
+  .tabla-ruta th, .tabla-ruta td { padding: 7px 6px; }
+  .iconos-fila { gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- PORTADA -->
+<header class="portada">
+  <div class="sello-esquina"><span>Tour<br>Cultural<br>2025</span></div>
+  <div class="sello">✦ Recorrido Turístico Cultural · Campeche ✦</div>
+  <h1 class="titulo-principal">Hanal Pixán</h1>
+  <p class="titulo-sub">La comida de las ánimas</p>
+  <p class="intro-texto">Bienvenidos, viajeros. Están a punto de iniciar un recorrido por una de las tradiciones más profundas y hermosas de la Península de Yucatán.</p>
+</header>
+
+<!-- BARRA DE ÍCONOS ANIMADOS -->
+<div class="iconos-fila">
+  <div class="icono-bloque"><canvas id="ic-pan"   width="54" height="56"></canvas><span>Pan de muerto</span></div>
+  <div class="icono-bloque"><canvas id="ic-vela1" width="32" height="62"></canvas><span>Vela blanca</span></div>
+  <div class="icono-bloque"><canvas id="ic-vela2" width="32" height="62"></canvas><span>Vela negra</span></div>
+  <div class="icono-bloque"><canvas id="ic-flor"  width="54" height="54"></canvas><span>Cempasúchil</span></div>
+  <div class="icono-bloque"><canvas id="ic-calavera" width="50" height="54"></canvas><span>Calavera</span></div>
+  <div class="icono-bloque"><canvas id="ic-pib"   width="64" height="44"></canvas><span>Mucbipollo</span></div>
+  <div class="icono-bloque"><canvas id="ic-copal" width="32" height="62"></canvas><span>Copal</span></div>
+</div>
+
+<!-- TABS NAV -->
+<nav class="tabs" id="tabs-nav">
+  <button class="tab-btn active" onclick="irA(0)">🕯 Bienvenida</button>
+  <button class="tab-btn" onclick="irA(1)">📖 ¿Qué es?</button>
+  <button class="tab-btn" onclick="irA(2)">🌙 Las 3 noches</button>
+  <button class="tab-btn" onclick="irA(3)">🍽 El Pib</button>
+  <button class="tab-btn" onclick="irA(4)">🕌 El Altar</button>
+  <button class="tab-btn" onclick="irA(5)">🗺 La Ruta</button>
+  <button class="tab-btn" onclick="irA(6)">💡 Importancia</button>
+  <button class="tab-btn" onclick="irA(7)">🌿 Impacto</button>
+  <button class="tab-btn" onclick="irA(8)">✨ Cierre</button>
+</nav>
+
+<div class="contenido">
+
+<!-- P0 BIENVENIDA -->
+<section class="parada visible anim-arr" id="p0">
+  <div class="parada-cabeza">
+    <div class="num-circulo">0</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Punto de partida · Bienvenida</span>
+      <h2>El portal se abre</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Buenos días, tardes o noches… porque hoy, el tiempo aquí funciona diferente. <strong>Bienvenidos</strong> a un recorrido que va más allá de un destino en el mapa. Hoy no visitaremos un museo ni una ruina. Hoy vamos a <em>vivir</em> una tradición.</p>
+    <p>Mi nombre es [nombre del presentador] y seré su guía en este tour por el <strong>Hanal Pixán</strong>, la celebración más profunda, más aromática y más emotiva que tiene Campeche para ofrecerle al mundo.</p>
+    <p>Antes de empezar: <strong>cierren los ojos tres segundos.</strong> Respiren. Imaginen un patio de piedra, olor a copal, rezos en maya, flores amarillas por todos lados. ¿Listos? Abran los ojos. <em>Ya llegaron.</em></p>
+  </div>
+  <div class="caja caja-pregunta">
+    <div class="caja-tag">🙋 Pregunta de apertura al público</div>
+    <p><strong>Pregunta:</strong> "¿Alguien aquí ha celebrado el Hanal Pixán alguna vez, o escuchado hablar de él en familia?" Levanten la mano. [Pausa. Reconocer respuestas.] "Perfecto. Para los que ya lo conocen, hoy van a verlo con nuevos ojos. Para los que no, van a descubrir algo que no van a olvidar."</p>
+    <div class="nota-gris">💬 Esperar manos levantadas. Preguntar a alguien qué recuerda de la tradición.</div>
+  </div>
+  <div class="caja caja-sensorial">
+    <div class="caja-tag">👁 Activación sensorial</div>
+    <p>Digan todos en voz alta: <strong>"Hanal Pixán".</strong> Eso que acaban de decir significa <em>"comida de las ánimas"</em> en lengua maya, un idioma de más de 3,000 años. Eso ya es turismo cultural.</p>
+  </div>
+</section>
+
+<!-- P1 QUÉ ES -->
+<section class="parada" id="p1">
+  <div class="parada-cabeza">
+    <div class="num-circulo">1</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Primera parada · Origen e identidad</span>
+      <h2>¿Qué es el Hanal Pixán?</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>El Hanal Pixán es el encuentro de dos mundos: la cosmovisión maya milenaria, que honraba a sus difuntos con ofrendas y rituales, y la tradición católica que llegó con la evangelización española.</p>
+    <p>Pero ojo, viajeros: esto <strong>no es una copia del Día de Muertos del centro de México.</strong> Campeche tiene su propia versión, su propio sabor, su propia lengua y sus propios símbolos. Eso es lo que lo hace único, y lo que lo convierte en un atractivo turístico de clase mundial.</p>
+    <p>Se celebra del <strong>31 de octubre al 2 de noviembre,</strong> aunque en muchos pueblos de la región las familias empiezan desde el 27.</p>
+  </div>
+  <div class="caja caja-pregunta">
+    <div class="caja-tag">🙋 Pregunta al público</div>
+    <p><strong>Pregunta:</strong> "¿Alguien sabe qué significa la palabra <em>pixán</em> en maya?" [Pausa.] <strong>Pixán = alma o espíritu. Hanal = comida.</strong> Las ánimas regresan a comer, a sentarse en la mesa, a estar en casa. ¿No es eso lo más hermoso del mundo?</p>
+    <div class="nota-gris">💬 Crear conexión emocional con el concepto de "volver a casa".</div>
+  </div>
+  <div class="caja caja-dato">
+    <div class="caja-tag">📌 Dato de investigación de campo</div>
+    <p>Comunidades como <strong>Pomuch, Hecelchakán, Hopelchén y Nunkiní</strong> conservan esta celebración con mayor pureza. Son los destinos prioritarios de cualquier ruta de turismo cultural en la región.</p>
+  </div>
+</section>
+
+<!-- P2 LAS 3 NOCHES -->
+<section class="parada" id="p2">
+  <div class="parada-cabeza">
+    <div class="num-circulo">2</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Segunda parada · Estructura temporal</span>
+      <h2>Las tres noches sagradas</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Imaginen que el Hanal Pixán es un hotel de tres pisos. Cada piso tiene sus propios huéspedes, su propio menú, su propio ambiente. Y nosotros, como anfitriones, tenemos todo listo para cuando lleguen.</p>
+  </div>
+  <div class="tres-cols">
+    <div class="tarjeta-etapa">
+      <div class="fecha-maya">31 de octubre</div>
+      <div class="nombre-maya">U Hanal Palal</div>
+      <div class="desc-etapa">El día de los niños. Dulces, juguetes, atole y comida sin picante. Los pequeños llegan primero.</div>
+    </div>
+    <div class="tarjeta-etapa">
+      <div class="fecha-maya">1 de noviembre</div>
+      <div class="nombre-maya">U Hanal Nucuch Uinicoob</div>
+      <div class="desc-etapa">El día de los adultos. Pibipollo, atole, pan, cigarro o licor si en vida les gustaba.</div>
+    </div>
+    <div class="tarjeta-etapa">
+      <div class="fecha-maya">2 de noviembre</div>
+      <div class="nombre-maya">U Hanal Pixanoob</div>
+      <div class="desc-etapa">Misa pixán. Las familias van al panteón a limpiar tumbas, rezar y despedir a las ánimas.</div>
+    </div>
+  </div>
+  <div class="caja caja-dinamica">
+    <div class="caja-tag">🎯 Dinámica grupal</div>
+    <p><strong>Dinámica:</strong> "Tres grupos mentales: niños, adultos, panteón. Cada grupo responde: ¿qué llevarían al altar para alguien que amaron?" [30 segundos. Escuchar 2–3 respuestas.]</p>
+    <div class="nota-gris">💬 Respuestas personales y emotivas. Agradecer cada una con calidez.</div>
+  </div>
+  <div class="caja caja-sensorial">
+    <div class="caja-tag">👁 Cierra los ojos…</div>
+    <p>Es 1 de noviembre, son las 8 de la noche. Escuchan el rezo en maya de la abuela. Huele a vela, a copal, a masa recién hecha. En el altar hay una foto en blanco y negro que todos reconocen. <strong>¿A quién ven?</strong> [Pausa.] Así se siente el Hanal Pixán.</p>
+  </div>
+</section>
+
+<!-- P3 EL PIB -->
+<section class="parada" id="p3">
+  <div class="parada-cabeza">
+    <div class="num-circulo">3</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Tercera parada · Gastronomía ancestral</span>
+      <h2>El Pib: el sabor que guía a las ánimas</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Bienvenidos a la parte más aromática del recorrido. Si hay una sola cosa que representa el Hanal Pixán en la mesa, en el olfato y en el corazón, es el <strong>pib.</strong></p>
+    <p>El pib —también llamado pibipollo o mucbipollo— es un tamal gigante de masa, pollo, frijol xpelón, epazote y manteca, envuelto en hojas de plátano y cocinado bajo tierra. Ese sabor ahumado y profundo no se olvida.</p>
+    <p>Ese olor a tierra quemada y hojas de plátano es la señal que guía a las ánimas de regreso al hogar. <em>El aroma es el camino. La comida es el amor.</em></p>
+  </div>
+  <div class="caja caja-pregunta">
+    <div class="caja-tag">🙋 Pregunta gastronómica</div>
+    <p><strong>Pregunta:</strong> "¿Alguien ha probado el pibipollo? ¿Cómo lo describirían con una sola palabra?" [Recoger respuestas.] Para quienes no: el mejor tamal que han comido en su vida × 2, más sabor de tierra mojada y hojas de plátano. Eso es el pib.</p>
+    <div class="nota-gris">💬 Palabras como "delicioso", "ahumado", "único". Reforzar como atractivo turístico gastronómico.</div>
+  </div>
+  <div class="caja caja-sensorial">
+    <div class="caja-tag">👁 Experiencia sensorial</div>
+    <p>Masa caliente + hojas de plátano chamuscadas + vapor que sube al abrir el tamal. En Campeche, ese olor el 1 de noviembre en cada colonia es el olor de la tradición viva.</p>
+  </div>
+  <div class="caja caja-dato">
+    <div class="caja-tag">📌 Viabilidad gastronómica</div>
+    <p>Familias en <strong>Hecelchakán y Nunkiní</strong> permiten observar y degustar la preparación del pib durante la celebración. Producto turístico de alto valor y experiencia auténtica.</p>
+  </div>
+</section>
+
+<!-- P4 EL ALTAR -->
+<section class="parada" id="p4">
+  <div class="parada-cabeza">
+    <div class="num-circulo">4</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Cuarta parada · Simbolismo</span>
+      <h2>El altar campechano: cada objeto habla</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>El altar del Hanal Pixán no es decoración. Es un lenguaje. Cada elemento tiene un significado, un propósito, una historia. Permítanme ser su intérprete.</p>
+  </div>
+  <div class="simbolos">
+    <div class="sim-item"><div class="sim-nombre">🕯 Velas blancas</div><div class="sim-sig">Iluminan el camino del alma de regreso al hogar</div></div>
+    <div class="sim-item"><div class="sim-nombre">🕯 Velas negras</div><div class="sim-sig">Guían a las ánimas sin familia que las recuerde</div></div>
+    <div class="sim-item"><div class="sim-nombre">🌺 Flores de xpujuc</div><div class="sim-sig">Flor tradicional maya del altar campechano</div></div>
+    <div class="sim-item"><div class="sim-nombre">💧 Jícara con agua</div><div class="sim-sig">Para calmar la sed del largo viaje del más allá</div></div>
+    <div class="sim-item"><div class="sim-nombre">🧂 Sal</div><div class="sim-sig">Purifica el alma antes de regresar al mundo de los vivos</div></div>
+    <div class="sim-item"><div class="sim-nombre">🧵 Mantel bordado</div><div class="sim-sig">Artesanía maya que viste el altar con identidad local</div></div>
+    <div class="sim-item"><div class="sim-nombre">📸 Fotografía</div><div class="sim-sig">El alma que regresa a ser vista y recordada</div></div>
+    <div class="sim-item"><div class="sim-nombre">🍞 Pib y pan</div><div class="sim-sig">El alimento del encuentro. La razón del regreso</div></div>
+  </div>
+  <div class="caja caja-dinamica">
+    <div class="caja-tag">🎯 Dinámica: el objeto personal</div>
+    <p><strong>Dinámica:</strong> "Si pusieran un altar hoy para alguien que quisieron, ¿cuál sería el objeto que no podría faltar? No tiene que ser comida." [Pedir 2–3 respuestas.]</p>
+    <div class="nota-gris">💬 El momento más íntimo del recorrido. Respetar los silencios. El humor también es bienvenido.</div>
+  </div>
+  <div class="guia">
+    <p>En Campeche hay un dicho: <em>"Si no pones tu altar, las ánimas vienen a jalarte los pies en la noche."</em> [Risas.] Más allá de la broma, el mensaje es claro: <strong>el olvido es la única muerte real.</strong> Mientras haya un altar, hay presencia. Mientras haya un pib en la mesa, esa persona no se va del todo.</p>
+  </div>
+</section>
+
+<!-- P5 LA RUTA -->
+<section class="parada" id="p5">
+  <div class="parada-cabeza">
+    <div class="num-circulo">5</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Quinta parada · Itinerario</span>
+      <h2>La ruta del Hanal Pixán en Campeche</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Si quisieran vivir el Hanal Pixán de verdad, ¿cómo sería esa experiencia? Hemos diseñado una ruta de tres días que conecta los puntos más auténticos de la celebración en la región.</p>
+  </div>
+  <table class="tabla-ruta">
+    <thead><tr><th>Día</th><th>Parada</th><th>Actividad</th><th>Tiempo</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-dia">Día 1</span><br><small style="color:var(--cafe);font-size:11px">31 oct.</small></td><td>Centro histórico de Campeche</td><td>Visita a altares, exposiciones del U Hanal Palal, flores y artesanías.</td><td>4–5 h</td></tr>
+      <tr><td><span class="badge-dia">Día 1</span></td><td>Mercado / panaderías</td><td>Degustación de pibipollos, xtabentún y pan de muerto campechano.</td><td>2 h</td></tr>
+      <tr><td><span class="badge-dia">Día 2</span><br><small style="color:var(--cafe);font-size:11px">1 nov.</small></td><td>Pomuch o Hecelchakán</td><td>Panteón: familias limpian y adornan huesos de sus difuntos. Rezo en maya.</td><td>3–4 h</td></tr>
+      <tr><td><span class="badge-dia">Día 2</span></td><td>Nunkiní o Hopelchén</td><td>Preparación del pib en comunidad. Taller de altar maya. Convivencia familiar.</td><td>3 h</td></tr>
+      <tr><td><span class="badge-dia">Día 3</span><br><small style="color:var(--cafe);font-size:11px">2 nov.</small></td><td>Panteón general</td><td>Misa pixán. Observación respetuosa. Fotografía documental.</td><td>2–3 h</td></tr>
+      <tr><td><span class="badge-dia">Día 3</span></td><td>Centro histórico</td><td>Cena de clausura con platillos típicos. Cierre con músicos locales.</td><td>2 h</td></tr>
+    </tbody>
+  </table>
+  <div class="caja caja-dato">
+    <div class="caja-tag">🗺 Viabilidad geográfica y conectividad</div>
+    <p><strong>Pomuch:</strong> 45 min · <strong>Hecelchakán:</strong> 60 min · <strong>Nunkiní:</strong> 75 min desde el centro de Campeche por carretera federal 180. Transporte colectivo diario disponible. Una van turística cubre todo el recorrido cómodamente.</p>
+  </div>
+  <div class="caja caja-pregunta">
+    <div class="caja-tag">🙋 Pregunta al público</div>
+    <p><strong>Pregunta:</strong> "¿Quién estaría dispuesto a hacer este recorrido? ¿Qué parte del itinerario les llama más la atención?" [Recoger 2–3 respuestas.] Exactamente. Hay algo para cada tipo de viajero.</p>
+    <div class="nota-gris">💬 Usar las respuestas para profundizar en ese punto específico.</div>
+  </div>
+</section>
+
+<!-- P6 IMPORTANCIA -->
+<section class="parada" id="p6">
+  <div class="parada-cabeza">
+    <div class="num-circulo">6</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Sexta parada · Significado</span>
+      <h2>¿Por qué el Hanal Pixán importa?</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Podría decirles que es importante porque es patrimonio. Porque atrae turistas. Y tendrían razón. Pero hay algo más profundo: algo que como campechanos y como seres humanos sentimos en el pecho cada vez que noviembre llega.</p>
+  </div>
+  <div class="pilares">
+    <div class="pilar"><div class="pilar-num">01</div><div class="pilar-titulo">Identidad viva</div><div class="pilar-desc">Mantiene la lengua maya y la cosmovisión prehispánica activa. Los rezos, el altar, el pib: todo habla maya.</div></div>
+    <div class="pilar"><div class="pilar-num">02</div><div class="pilar-titulo">Unión familiar</div><div class="pilar-desc">Los migrantes regresan. Se cocina juntos. Se cuentan historias de los abuelos. La muerte une lo que la distancia separa.</div></div>
+    <div class="pilar"><div class="pilar-num">03</div><div class="pilar-titulo">Patrimonio activo</div><div class="pilar-desc">Panaderías, floristas, carniceros y artesanos esperan estas fechas todo el año. Economía local real.</div></div>
+    <div class="pilar"><div class="pilar-num">04</div><div class="pilar-titulo">Filosofía de vida</div><div class="pilar-desc">Recordar es amar. La muerte no es el fin, es parte del ciclo. Una forma de entender la vida que el mundo necesita.</div></div>
+  </div>
+  <div class="caja caja-pregunta">
+    <div class="caja-tag">🙋 Reflexión colectiva</div>
+    <p><strong>Pregunta:</strong> "En su familia, ¿cómo recuerdan a sus seres queridos que ya no están? ¿Tienen alguna tradición propia?" [Escuchar 2 respuestas.] El deseo de no olvidar es universal. El Hanal Pixán simplemente encontró la forma más hermosa de hacerlo.</p>
+    <div class="nota-gris">💬 Las respuestas crean empatía y conexión universal con la tradición maya.</div>
+  </div>
+  <div class="cita-grande">
+    <p class="cita-texto">Hanal Pixán no es solo una fiesta. Es memoria, es familia y es resistencia cultural. Es la forma campechana de decirle a nuestros muertos: aquí sigue tu lugar en la mesa.</p>
+    <p class="cita-fuente">— Tradición oral campechana</p>
+  </div>
+</section>
+
+<!-- P7 IMPACTO -->
+<section class="parada" id="p7">
+  <div class="parada-cabeza">
+    <div class="num-circulo">7</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Séptima parada · Justificación</span>
+      <h2>Impacto positivo: comunidad y patrimonio</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Como futuros profesionales del turismo, la pregunta más importante es: ¿este recorrido beneficia tanto a quienes lo viven como a quienes lo reciben? En el caso del Hanal Pixán, la respuesta es un <strong>sí rotundo.</strong></p>
+  </div>
+  <div class="tres-cols">
+    <div class="tarjeta-etapa"><div class="fecha-maya" style="color:var(--verde)">Económico</div><div class="nombre-maya">Derrama local</div><div class="desc-etapa">Activa cocineras, artesanas, floristas y guías comunitarios locales.</div></div>
+    <div class="tarjeta-etapa"><div class="fecha-maya" style="color:var(--rojo)">Lingüístico</div><div class="nombre-maya">Lengua maya viva</div><div class="desc-etapa">Genera orgullo en jóvenes para preservar el idioma maya yucateco.</div></div>
+    <div class="tarjeta-etapa"><div class="fecha-maya" style="color:var(--dorado)">Social</div><div class="nombre-maya">Identidad comunitaria</div><div class="desc-etapa">El interés externo refuerza el orgullo local y la transmisión cultural.</div></div>
+  </div>
+  <div class="caja caja-dinamica">
+    <div class="caja-tag">🎯 Dinámica: turismo responsable</div>
+    <p><strong>Dinámica:</strong> "¿Cuál es la diferencia entre visitar el Hanal Pixán como espectáculo y vivirlo como experiencia cultural?" [2 respuestas.] La clave: <strong>presencia con respeto.</strong> Ese es el principio rector de nuestro recorrido.</p>
+    <div class="nota-gris">💬 Refuerza los valores del proyecto de turismo responsable.</div>
+  </div>
+  <div class="caja caja-dato">
+    <div class="caja-tag">📌 Justificación ecológica</div>
+    <p>La región pertenece a la zona de influencia de la <strong>Reserva de la Biosfera de Calakmul</strong> y los ecosistemas de selva baja y manglar. El recorrido no afecta zonas protegidas y promueve la economía local como alternativa sostenible. <em>El turismo cultural es también turismo verde.</em></p>
+  </div>
+</section>
+
+<!-- P8 CIERRE -->
+<section class="parada" id="p8">
+  <div class="parada-cabeza">
+    <div class="num-circulo">8</div>
+    <div class="parada-titulo-wrap">
+      <span class="etiqueta-parada">Parada final · Despedida</span>
+      <h2>El portal se cierra… hasta el año que viene</h2>
+    </div>
+  </div>
+  <div class="guia">
+    <p>Viajeros, llegamos al final de nuestro recorrido. Hemos cruzado tres noches sagradas, olido el pib bajo la tierra, visto altares de velas blancas y negras, escuchado rezos en maya. Y entendimos algo fundamental:</p>
+    <p><strong>La muerte, para los mayas de Campeche, no es una pérdida. Es una visita.</strong></p>
+    <p>Y visitar significa regresar. Significa que hay un lugar en la mesa. Significa que el amor no tiene fecha de vencimiento.</p>
+  </div>
+  <div class="caja caja-dinamica">
+    <div class="caja-tag">🎯 Dinámica de cierre</div>
+    <p><strong>Dinámica final:</strong> "Completen esta frase en voz alta si se animan: <em>'Hoy aprendí que el Hanal Pixán es…'</em>" [10 segundos. Invitar a 3–4 personas.] Eso que acaban de decir es exactamente por qué esta tradición debe seguir viva y compartirse con el mundo.</p>
+    <div class="nota-gris">💬 Frases emotivas que anclan el aprendizaje y crean un momento memorable.</div>
+  </div>
+  <hr class="separador">
+  <div class="cierre">
+    <span class="llama-css">🕯</span>&nbsp;&nbsp;
+    <span style="font-family:'IM Fell English',serif;font-size:1.2rem;color:var(--cafe);opacity:0.5">✦</span>
+    &nbsp;&nbsp;<span class="llama-css" style="animation-delay:.6s">🕯</span>
+    <br><br>
+    <h3 class="cierre-titulo">Ma' ki'imak óolal</h3>
+    <p class="cierre-maya">— hasta que nos volvamos a ver, en maya yucateco —</p>
+    <p class="cierre-frase">"Aquí sigue tu lugar en la mesa. Y el nuestro, en esta tradición que nos recuerda de dónde venimos y hacia dónde vamos."</p>
+    <hr class="separador">
+    <div class="etiquetas">
+      <span class="etiq">Turismo cultural</span>
+      <span class="etiq">Patrimonio maya</span>
+      <span class="etiq">Campeche</span>
+      <span class="etiq">Hanal Pixán</span>
+      <span class="etiq">Turismo responsable</span>
+    </div>
+    <p class="firma">Presentación · Materia de Turismo · Campeche, México · 2025</p>
+  </div>
+</section>
+
+</div><!-- contenido -->
+
+<!-- NAV PIE -->
+<footer class="nav-pie">
+  <button class="btn-nav" id="btn-prev" onclick="navegar(-1)" disabled>← Anterior</button>
+  <div class="prog-centro">
+    <div class="prog-etiqueta" id="prog-label">Bienvenida · 1 / 9</div>
+    <div class="prog-barra-wrap"><div class="prog-barra-fill" id="prog-fill" style="width:11%"></div></div>
+  </div>
+  <button class="btn-nav sig" id="btn-next" onclick="navegar(1)">Siguiente →</button>
+</footer>
+
+</div><!-- wrap -->
+
+<script>
+/* ── NAV ── */
+let actual=0, prevActual=0;
+const total=9;
+const nombres=["Bienvenida","¿Qué es?","Las 3 noches","El Pib","El Altar","La Ruta","Importancia","Impacto","Cierre"];
+
+function irA(n){
+  if(n===actual) return;
+  const dir=n>actual?'der':'izq';
+  prevActual=actual;
+  const salida=document.getElementById('p'+prevActual);
+  salida.classList.remove('visible','anim-der','anim-izq','anim-arr');
+  actual=n;
+  const entrada=document.getElementById('p'+actual);
+  entrada.classList.add('visible', dir==='der'?'anim-der':'anim-izq');
+  document.querySelectorAll('.tab-btn')[prevActual].classList.remove('active');
+  document.querySelectorAll('.tab-btn')[actual].classList.add('active');
+  document.getElementById('btn-prev').disabled=actual===0;
+  document.getElementById('btn-next').disabled=actual===total-1;
+  const pct=Math.round(((actual+1)/total)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=nombres[actual]+' · '+(actual+1)+' / '+total;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function navegar(d){ irA(actual+d); }
+
+/* ── ANIMACIONES DE ÍCONOS ── */
+let T=0;
+const PAPEL='#f2e8d5', TINTA='#1c1007', CAFE='#5c3317', NARANJA='#c4601a', DORADO='#b8860b', VERDE='#3a5a2a';
+
+function panDeMuerto(ctx,t){
+  const w=54,h=56,cx=27,cy=32;
+  ctx.clearRect(0,0,w,h);
+  const bob=Math.sin(t*1.7)*1.8;
+  // sombra suave
+  ctx.fillStyle='rgba(92,51,23,0.12)';
+  ctx.beginPath(); ctx.ellipse(cx,cy+15+bob,18,5,0,0,Math.PI*2); ctx.fill();
+  // base redonda
+  ctx.fillStyle='#c47830';
+  ctx.beginPath(); ctx.ellipse(cx,cy+10+bob,20,9,0,0,Math.PI*2); ctx.fill();
+  // cuerpo principal
+  ctx.fillStyle='#d4863a';
+  ctx.beginPath(); ctx.ellipse(cx,cy+bob,17,13,0,0,Math.PI*2); ctx.fill();
+  // lado iluminado
+  ctx.fillStyle='#e8a055';
+  ctx.beginPath(); ctx.ellipse(cx-4,cy-4+bob,8,5,Math.PI/5,0,Math.PI*2); ctx.fill();
+  // huesos en cruz (tiras)
+  ctx.strokeStyle='#e8a055'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx-10,cy+bob); ctx.lineTo(cx+10,cy+bob); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,cy-8+bob); ctx.lineTo(cx,cy+8+bob); ctx.stroke();
+  // bolitas en extremos de los huesos
+  [[cx-11,cy+bob],[cx+11,cy+bob],[cx,cy-9+bob],[cx,cy+9+bob]].forEach(([bx,by])=>{
+    ctx.fillStyle='#f0b870';
+    ctx.beginPath(); ctx.arc(bx,by,3.5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#c47830'; ctx.lineWidth=0.8;
+    ctx.beginPath(); ctx.arc(bx,by,3.5,0,Math.PI*2); ctx.stroke();
+  });
+  // bolita arriba (copete)
+  ctx.fillStyle='#f5c878';
+  ctx.beginPath(); ctx.arc(cx,cy-14+bob,5,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#c47830'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.arc(cx,cy-14+bob,5,0,Math.PI*2); ctx.stroke();
+  // línea de tinta "dibujada" en el contorno
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1.2; ctx.globalAlpha=0.5;
+  ctx.beginPath(); ctx.ellipse(cx,cy+bob,17,13,0,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=1;
+  // azúcar sparkle
+  if(Math.sin(t*3)>0.7){
+    ctx.fillStyle='rgba(255,255,200,0.8)';
+    [[cx+5,cy-11+bob],[cx-7,cy-9+bob],[cx+9,cy-4+bob]].forEach(([sx,sy])=>{
+      ctx.beginPath(); ctx.arc(sx,sy,1.2,0,Math.PI*2); ctx.fill();
+    });
+  }
+}
+
+function velaDibujada(ctx,t,colorCuerpo,colorCera,w,h){
+  const cx=w/2;
+  ctx.clearRect(0,0,w,h);
+  const fl=Math.sin(t*4)*2.5+Math.sin(t*7)*1.5;
+  const fh=13+fl;
+  // cuerpo vela (con leve trazado de mano)
+  ctx.fillStyle=colorCuerpo;
+  ctx.fillRect(cx-5,18,10,h-26);
+  // línea de trazo manual (ligeramente torcida)
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1; ctx.globalAlpha=0.4;
+  ctx.beginPath(); ctx.moveTo(cx-5.5,18); ctx.lineTo(cx-5.5,h-14);
+  ctx.lineTo(cx+5.5,h-12); ctx.lineTo(cx+5.2,18); ctx.closePath(); ctx.stroke();
+  ctx.globalAlpha=1;
+  // drip de cera
+  ctx.fillStyle=colorCera;
+  ctx.beginPath(); ctx.arc(cx-3,28,2.5,0,Math.PI*2); ctx.fill();
+  ctx.fillRect(cx-4,26,5,8);
+  // base
+  ctx.fillStyle=DORADO; ctx.globalAlpha=0.7;
+  ctx.beginPath(); ctx.ellipse(cx,h-8,7,2.5,0,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=1;
+  // llama — forma orgánica
+  const flameGrad=ctx.createRadialGradient(cx+fl*0.3,14,0.5,cx,10,10);
+  flameGrad.addColorStop(0,'rgba(255,255,160,1)');
+  flameGrad.addColorStop(0.4,'rgba(255,140,30,0.9)');
+  flameGrad.addColorStop(1,'rgba(200,50,0,0)');
+  ctx.fillStyle=flameGrad;
+  ctx.beginPath(); ctx.moveTo(cx,18);
+  ctx.bezierCurveTo(cx+5,13,cx+3,7,cx+fl*0.5,18-fh);
+  ctx.bezierCurveTo(cx-3,7,cx-5,13,cx,18); ctx.fill();
+  // halo tenue
+  const halo=ctx.createRadialGradient(cx,13,0,cx,13,16);
+  halo.addColorStop(0,'rgba(255,180,40,0.25)'); halo.addColorStop(1,'rgba(255,120,0,0)');
+  ctx.fillStyle=halo; ctx.beginPath(); ctx.arc(cx,13,16,0,Math.PI*2); ctx.fill();
+}
+
+function cempasuchil(ctx,t){
+  const w=54,h=54,cx=27,cy=27;
+  ctx.clearRect(0,0,w,h);
+  const rot=t*0.45, pulse=1+Math.sin(t*1.8)*0.05;
+  const cols=['#e87010','#f09020','#f8c030','#e06010','#f0a020','#f8d040','#e88018','#f0b028'];
+  // pétalos exteriores
+  for(let k=0;k<8;k++){
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate((k/8)*Math.PI*2+rot);
+    ctx.fillStyle=cols[k];
+    ctx.beginPath(); ctx.ellipse(0,-10*pulse,4*pulse,9*pulse,0,0,Math.PI*2); ctx.fill();
+    // trazo de mano en cada pétalo
+    ctx.strokeStyle=CAFE; ctx.lineWidth=0.6; ctx.globalAlpha=0.3;
+    ctx.beginPath(); ctx.ellipse(0,-10*pulse,4*pulse,9*pulse,0,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=1; ctx.restore();
+  }
+  // pétalos interiores
+  for(let k=0;k<6;k++){
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate((k/6)*Math.PI*2-rot*1.2);
+    ctx.fillStyle='#d06010'; ctx.globalAlpha=0.75;
+    ctx.beginPath(); ctx.ellipse(0,-6*pulse,3,5.5*pulse,0,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1; ctx.restore();
+  }
+  // centro degradado
+  const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,6.5);
+  cg.addColorStop(0,'#ffe060'); cg.addColorStop(1,'#c08010');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,6.5,0,Math.PI*2); ctx.fill();
+  // puntitos del centro
+  ctx.fillStyle='#7a4400';
+  for(let d=0;d<7;d++){ const da=(d/7)*Math.PI*2+rot; ctx.beginPath(); ctx.arc(cx+Math.cos(da)*4,cy+Math.sin(da)*4,1,0,Math.PI*2); ctx.fill(); }
+}
+
+function calavera(ctx,t){
+  const w=50,h=54,cx=25,cy=28;
+  ctx.clearRect(0,0,w,h);
+  const bob=Math.sin(t*1.3)*1.5;
+  // sombra
+  ctx.fillStyle='rgba(92,51,23,0.1)';
+  ctx.beginPath(); ctx.ellipse(cx,cy+16+bob,13,4,0,0,Math.PI*2); ctx.fill();
+  // cráneo — con trazo de lápiz irregular
+  ctx.fillStyle='#ede0c8';
+  ctx.beginPath(); ctx.ellipse(cx,cy-4+bob,15,17,0,0,Math.PI*2); ctx.fill();
+  // mandíbula
+  ctx.fillStyle='#ddd0b5';
+  ctx.beginPath();
+  ctx.moveTo(cx-11,cy+6+bob); ctx.quadraticCurveTo(cx,cy+20+bob,cx+11,cy+6+bob);
+  ctx.lineTo(cx+11,cy+6+bob); ctx.lineTo(cx-11,cy+6+bob); ctx.fill();
+  // contorno estilo línea de mano
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1.2; ctx.globalAlpha=0.55;
+  ctx.beginPath(); ctx.ellipse(cx,cy-4+bob,15,17,0,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=1;
+  // cuencas de ojos
+  ctx.fillStyle=CAFE;
+  ctx.beginPath(); ctx.ellipse(cx-6,cy-6+bob,4.5,5,Math.PI/9,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+6,cy-6+bob,4.5,5,-Math.PI/9,0,Math.PI*2); ctx.fill();
+  // brillo en cuencas
+  ctx.fillStyle='rgba(200,160,80,0.15)';
+  ctx.beginPath(); ctx.ellipse(cx-7,cy-8+bob,2,2.5,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+5,cy-8+bob,2,2.5,0,0,Math.PI*2); ctx.fill();
+  // nariz
+  ctx.fillStyle=CAFE;
+  ctx.beginPath(); ctx.moveTo(cx,cy+bob); ctx.lineTo(cx-2.5,cy+5+bob); ctx.lineTo(cx+2.5,cy+5+bob); ctx.fill();
+  // dientes
+  ctx.fillStyle='#ede0c8';
+  for(let i=0;i<4;i++) ctx.fillRect(cx-8+i*5,cy+7+bob,3.5,6);
+  ctx.strokeStyle=CAFE; ctx.lineWidth=0.6; ctx.globalAlpha=0.4;
+  for(let i=0;i<4;i++){ ctx.strokeRect(cx-8+i*5,cy+7+bob,3.5,6); }
+  ctx.globalAlpha=1;
+  // detalles decorativos florales (puntos pequeños)
+  ctx.fillStyle='rgba(196,96,26,0.5)';
+  [[cx,cy-18+bob],[cx-13,cy-2+bob],[cx+13,cy-2+bob]].forEach(([dx,dy])=>{
+    ctx.beginPath(); ctx.arc(dx,dy,2,0,Math.PI*2); ctx.fill();
+  });
+  // parpadeo
+  if(Math.sin(t*2.2)>0.88){
+    ctx.fillStyle='#ede0c8';
+    ctx.fillRect(cx-10,cy-10+bob,9,5);
+    ctx.fillRect(cx+1,cy-10+bob,9,5);
+  }
+}
+
+function mucbipollo(ctx,t){
+  const w=64,h=44,cx=32,cy=24;
+  ctx.clearRect(0,0,w,h);
+  const bob=Math.sin(t*1.5)*1.5;
+  // vapor / humo
+  for(let s=0;s<3;s++){
+    const sx=cx-6+s*6+Math.sin(t*2+s)*3;
+    ctx.strokeStyle=`rgba(180,160,130,${0.18+Math.sin(t*3+s)*0.07})`;
+    ctx.lineWidth=1.8; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(sx,13+bob);
+    ctx.bezierCurveTo(sx+4,8+bob,sx-3,4+bob,sx+2,2+bob);
+    ctx.stroke();
+  }
+  // hoja de plátano (base verde)
+  ctx.fillStyle='#2d5a20';
+  ctx.beginPath(); ctx.ellipse(cx,cy+8+bob,26,9,0,0,Math.PI*2); ctx.fill();
+  // trazo en hoja
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1; ctx.globalAlpha=0.35;
+  ctx.beginPath(); ctx.ellipse(cx,cy+8+bob,26,9,0,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=1;
+  // cuerpo masa
+  ctx.fillStyle='#c87830';
+  ctx.beginPath(); ctx.ellipse(cx,cy+bob,20,9,0,0,Math.PI*2); ctx.fill();
+  // brillo
+  ctx.fillStyle='#dda050';
+  ctx.beginPath(); ctx.ellipse(cx-5,cy-3+bob,7,4,Math.PI/6,0,Math.PI*2); ctx.fill();
+  // trazo en tamal
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1; ctx.globalAlpha=0.4;
+  ctx.beginPath(); ctx.ellipse(cx,cy+bob,20,9,0,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=1;
+  // líneas de la hoja amarradas
+  ctx.strokeStyle='#1a3a0d'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(cx-24,cy+8+bob); ctx.lineTo(cx+24,cy+8+bob); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-20,cy+12+bob); ctx.lineTo(cx+20,cy+12+bob); ctx.stroke();
+  // granos de xpelón
+  ctx.fillStyle='#7a3a10';
+  for(let d=0;d<4;d++) { ctx.beginPath(); ctx.arc(cx-9+d*6,cy+1+bob,1.5,0,Math.PI*2); ctx.fill(); }
+}
+
+function copal(ctx,t){
+  const w=32,h=62,cx=16;
+  ctx.clearRect(0,0,w,h);
+  // base cerámica — con trazo irregular
+  ctx.fillStyle='#8a5a25';
+  ctx.beginPath();
+  ctx.moveTo(cx-8,h-10); ctx.quadraticCurveTo(cx,h-5,cx+8,h-10);
+  ctx.lineTo(cx+6,h-22); ctx.quadraticCurveTo(cx,h-20,cx-6,h-22);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle=CAFE; ctx.lineWidth=1; ctx.globalAlpha=0.5;
+  ctx.beginPath();
+  ctx.moveTo(cx-8,h-10); ctx.quadraticCurveTo(cx,h-5,cx+8,h-10);
+  ctx.lineTo(cx+6,h-22); ctx.quadraticCurveTo(cx,h-20,cx-6,h-22);
+  ctx.closePath(); ctx.stroke();
+  ctx.globalAlpha=1;
+  // resina copal encima
+  ctx.fillStyle='#c8a848';
+  ctx.beginPath(); ctx.ellipse(cx,h-26,5,4,0,0,Math.PI*2); ctx.fill();
+  // brasa encendida
+  const ember=ctx.createRadialGradient(cx,h-24,1,cx,h-24,8);
+  ember.addColorStop(0,'rgba(255,100,20,0.7)'); ember.addColorStop(1,'rgba(255,60,0,0)');
+  ctx.fillStyle=ember; ctx.beginPath(); ctx.arc(cx,h-24,8,0,Math.PI*2); ctx.fill();
+  // humo (3 lazos)
+  for(let s=0;s<3;s++){
+    const ph=t*1.4+s*1.1;
+    ctx.strokeStyle=`rgba(160,145,125,${0.2+Math.sin(ph)*0.08})`;
+    ctx.lineWidth=1.8+s*0.3; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(cx,h-30);
+    ctx.bezierCurveTo(cx+Math.sin(ph)*7,h-38,cx-Math.sin(ph*.7)*9,h-48,cx+Math.sin(ph*.5)*5,h-60+s*3);
+    ctx.stroke();
+  }
+}
+
+/* ── LOOP DE ANIMACIÓN ── */
+const ICS = {
+  pan:   document.getElementById('ic-pan').getContext('2d'),
+  vela1: document.getElementById('ic-vela1').getContext('2d'),
+  vela2: document.getElementById('ic-vela2').getContext('2d'),
+  flor:  document.getElementById('ic-flor').getContext('2d'),
+  cala:  document.getElementById('ic-calavera').getContext('2d'),
+  pib:   document.getElementById('ic-pib').getContext('2d'),
+  copal: document.getElementById('ic-copal').getContext('2d'),
+};
+
+function loop(ts){
+  requestAnimationFrame(loop);
+  T = ts * 0.001;
+  panDeMuerto(ICS.pan, T);
+  velaDibujada(ICS.vela1, T, '#ede0c4', 'rgba(237,224,196,0.6)', 32, 62);
+  velaDibujada(ICS.vela2, T, '#2a2520', 'rgba(42,37,32,0.6)', 32, 62);
+  cempasuchil(ICS.flor, T);
+  calavera(ICS.cala, T);
+  mucbipollo(ICS.pib, T);
+  copal(ICS.copal, T);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
